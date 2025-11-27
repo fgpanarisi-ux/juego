@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Eldoria — Mini RPG</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <h1>Eldoria — Mini RPG</h1>
+      <p class="subtitle">Recuperá el Cristal de Vida. Combates por turnos, mejoras y pociones.</p>
+    </header>
+
+    <main class="main-grid">
+      <section class="left-pane card">
+        <div class="entity player">
+          <div class="row between">
+            <div>
+              <div class="label">Jugador</div>
+              <div class="small muted" id="player-class">Aprendiz</div>
+            </div>
+            <div class="align-right">
+              <div id="player-hp-text" class="big">30 / 30</div>
+              <div class="small muted" id="player-level">Nivel 1</div>
+            </div>
+          </div>
+
+          <div class="hpbar">
+            <div id="player-hp-bar" class="hp-fill"></div>
+          </div>
+
+          <div class="abilities">
+            <button class="btn ability" id="btn-attack">Golpe simple <span class="tiny">Daño: <span id="dmg-attack">5</span></span></button>
+            <button class="btn ability" id="btn-magic">Chispa mágica <span class="tiny">Daño: <span id="dmg-magic">6</span></span></button>
+            <button class="btn ability" id="btn-heal">Curita <span class="tiny">Cura: <span id="heal-amt">4</span></span></button>
+          </div>
+        </div>
+
+        <div class="entity enemy" style="margin-top:14px">
+          <div class="row between">
+            <div>
+              <div class="label">Enemigo — Lobomístico</div>
+              <div class="small muted">Nivel enemigo</div>
+            </div>
+            <div class="align-right">
+              <div id="enemy-hp-text" class="big">25</div>
+            </div>
+          </div>
+
+          <div class="hpbar">
+            <div id="enemy-hp-bar" class="hp-fill enemy-fill"></div>
+          </div>
+
+          <div class="enemy-info small muted">El enemigo ataca cada turno. Algunas veces hace un ataque fuerte.</div>
+        </div>
+      </section>
+
+      <aside class="right-pane card">
+        <div>
+          <div class="label">Registro de combate</div>
+          <div id="log" class="log"></div>
+
+          <div class="row" style="margin-top:10px">
+            <button id="btn-restart" class="btn">Reiniciar</button>
+            <div style="flex:1"></div>
+            <div class="small muted">Ronda: <span id="round">1</span></div>
+          </div>
+
+          <hr/>
+
+          <div class="label">Mejoras (al finalizar la ronda)</div>
+          <div class="small muted">Elegí 1 mejora cuando te la ofrezcan.</div>
+          <div id="improve-area" class="improve-area"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Modal simple para elegir mejora -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card">
+      <div class="row between">
+        <div>
+          <div class="label">Elegí una mejora</div>
+          <div class="small muted">Se aplica permanentemente</div>
+        </div>
+        <button id="close-modal" class="btn small">X</button>
+      </div>
+
+      <div class="modal-grid">
+        <button class="btn improve" data-choice="atk">+2 Golpe simple</button>
+        <button class="btn improve" data-choice="mag">+3 Chispa mágica</button>
+        <button class="btn improve" data-choice="heal">+3 Curita</button>
+        <button class="btn improve" data-choice="maxhp">+6 Vida máxima</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js" defer></script>
+</body>
+</html>
